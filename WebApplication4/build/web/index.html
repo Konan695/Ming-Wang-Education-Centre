@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ming Wang Education Centre - Pendaftaran Eksklusif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* PALET WARNA BARU:
+            - Utama: #001f3f (Navy Blue/Dark Blue) -> Mewah
+            - Aksen: #ffc72c (Emas/Kuning Mustard) -> Elegan, Kontras
+            - Sekunder: #28a745 (Hijau untuk CTA)
+            - Background: #f4f7f6 (Off-white/Light Gray)
+        */
+
+        /* RESET & BASE STYLES - Mobile First */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6; /* Off-white */
+            color: #343a40;
+            line-height: 1.7;
+            
+        }
+
+        /* CONTAINER UTAMA */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #001f3f; /* Dark Blue */
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand h1 {
+            font-size: 1.6em;
+            margin: 0;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-header {
+            height: 30px; 
+            width: auto;
+            vertical-align: middle;
+            margin-right: 10px; 
+        }
+
+        /* NAVIGASI MENU */
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: none; /* Sembunyikan di mobile */
+        }
+        
+        nav ul a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        nav ul a:hover {
+            background-color: rgba(255, 199, 44, 0.2); /* Aksen Emas Transparan */
+        }
+
+        /* UMUM SECTION */
+        section {
+            padding: 80px 0; /* Padding vertikal yang lebih besar */
+            text-align: center;
+        }
+        
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #001f3f; 
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background-color: #ffc72c; /* Aksen Emas */
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* BAGIAN HERO */
+        .hero {
+            background: linear-gradient(135deg, #e3f6fc 0%, #ffffff 100%);
+            padding: 100px 0; 
+            box-shadow: inset 0 -10px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero h2 {
+            font-size: 3em; 
+            color: #001f3f;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero p {
+            font-size: 1.3em; 
+            color: #555;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* CTA BUTTON */
+        .cta-button {
+            display: inline-block;
+            background-color: #28a745; /* Hijau yang lebih menarik */
+            color: white;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px; 
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 15px rgba(40, 167, 69, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            background-color: #1e7e34;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 20px rgba(40, 167, 69, 0.6);
+        }
+        
+        /* BAGIAN PROGRAM DETAIL */
+        #program-detail {
+            background-color: #f4f7f6;
+            padding: 50px 0;
+            text-align: left;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column; /* Tumpuk di mobile */
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .detail-item img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .detail-content {
+            padding: 20px;
+        }
+
+        .detail-content h3 {
+            color: #001f3f;
+            font-size: 2em;
+            margin-top: 0;
+        }
+
+        .detail-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .detail-content li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 10px;
+        }
+
+        .detail-content li::before {
+            content: "\f00c"; /* Icon checkmark */
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: #28a745;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        /* BAGIAN PROGRAM */
+        #program {
+            background-color: #ffffff;
+        }
+        
+        .program-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
+            text-align: left;
+            border-top: 6px solid;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Warna Card Baru */
+        .calistung { border-color: #ffc72c; } /* Emas */
+        .bimbel { border-color: #001f3f; } /* Dark Blue */
+        .mandarin { border-color: #dc3545; } /* Merah */
+        
+        .card h3 {
+            color: #001f3f;
+            margin-top: 0;
+            font-size: 1.6em;
+            font-weight: 700;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 0.95em;
+        }
+
+        /* Tambahan Icon di Card */
+        .card i {
+            margin-right: 10px;
+            color: inherit; /* Warisan warna dari border card */
+            font-size: 1.2em;
+        }
+        .calistung i { color: #ffc72c; }
+        .bimbel i { color: #001f3f; }
+        .mandarin i { color: #dc3545; }
+
+
+        /* BAGIAN KEUNGGULAN */
+        #keunggulan {
+            background-color: #f4f7f6;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+            margin: 50px auto 20px auto;
+            text-align: left;
+            max-width: 900px;
+            display: grid;
+            gap: 20px;
+        }
+
+        .features li {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            font-size: 1.05em;
+            display: flex;
+            align-items: center;
+            border-left: 6px solid #28a745; 
+            transition: all 0.3s ease;
+        }
+
+        .features li:hover {
+             transform: translateX(5px);
+        }
+
+        .features li i {
+            font-size: 1.4em;
+            color: #001f3f;
+            margin-right: 15px;
+        }
+
+        /* BAGIAN TESTIMONI */
+        #testimoni {
+            background: linear-gradient(135deg, #001f3f 0%, #001429 100%);
+            color: white;
+        }
+
+        #testimoni h2 {
+            color: #ffc72c;
+        }
+        #testimoni h2::after {
+            background-color: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testi-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border-bottom: 4px solid #ffc72c;
+        }
+
+        .testi-card p {
+            font-style: italic;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .testi-card .source {
+            font-weight: 700;
+            color: #ffc72c;
+            display: block;
+        }
+
+        /* BAGIAN GALERI */
+        #galeri {
+            background-color: #ffffff;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            min-height: 150px;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* FORM KONTAK */
+        #kontak {
+             background-color: #f4f7f6;
+        }
+        
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact form {
+            width: 100%;
+            max-width: 550px;
+            margin-top: 40px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #001f3f;
+        }
+
+        .contact input, .contact select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 18px; 
+            border: 1px solid #ced4da; /* Border lebih halus */
+            border-radius: 8px; 
+            font-size: 16px;
+        }
+        
+        .contact input:focus, .contact select:focus {
+            border-color: #001f3f; /* Dark Blue saat fokus */
+            box-shadow: 0 0 0 0.2rem rgba(0, 31, 63, 0.25);
+        }
+
+        .contact button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            background-color: #ffc72c; /* Aksen Emas untuk tombol */
+            color: #001f3f; /* Teks Dark Blue */
+            font-weight: 800;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(255, 199, 44, 0.6);
+        }
+        
+        .contact button:hover {
+            background-color: #e0ac10;
+            color: #001f3f;
+        }
+        
+        .contact-info {
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .contact-info a {
+            color: #001f3f;
+            text-decoration: none;
+            font-weight: 700;
+            border-bottom: 2px solid #ffc72c;
+            padding-bottom: 2px;
+            transition: color 0.3s;
+        }
+        
+        .contact-info a:hover {
+            color: #e0ac10;
+        }
+        
+        /* FOOTER */
+        footer {
+            background-color: #001f3f; /* Dark Blue */
+            color: #f4f7f6;
+            padding: 40px 0;
+            font-size: 0.9em;
+            border-top: 5px solid #ffc72c; /* Garis Emas di atas footer */
+            text-align: center; 
+        }
+
+        /* MEDIA QUERIES untuk Tampilan Tablet/Desktop */
+        @media (min-width: 768px) {
+            nav ul {
+                display: flex; /* Tampilkan di desktop */
+                gap: 20px;
+            }
+
+            .program-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .features ul {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonial-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .detail-item {
+                flex-direction: row; /* Tata letak horizontal */
+                text-align: left;
+            }
+
+            .detail-item:nth-child(even) {
+                flex-direction: row-reverse; /* Balik posisi gambar dan teks */
+            }
+
+            .detail-item img {
+                width: 40%;
+                margin-right: 30px;
+                margin-bottom: 0;
+            }
+
+            .detail-item:nth-child(even) img {
+                margin-right: 0;
+                margin-left: 30px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="brand">
+                    <h1>
+                        <img src="logo_mingwang.png" alt="Ming Wang Logo" class="logo-header"> 
+                        <span style="color: #ffc72c;">Ming Wang Education Centre</span>
+                    </h1>
+                </div>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#keunggulan">Keunggulan</a></li>
+                    <li><a href="#testimoni">Testimoni</a></li>
+                    <li><a href="#kontak" class="cta-button" style="padding: 5px 15px; background-color: #ffc72c; color: #001f3f; box-shadow: none;">Daftar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="beranda" class="hero">
+        <div class="container hero-content">
+            <h2 style="color: #ffc72c;">PINTAR GA HARUS MAHAL!!</h2>
+            <p>Pusat Belajar Terpadu dan Eksklusif: Calistung, Bimbel, dan Bahasa Mandarin. Kualitas Premium, Harga Bersahabat.</p>
+            <a href="#kontak" class="cta-button">DAPATKAN KELAS UJI COBA GRATIS!</a>
+        </div>
+    </section>
+    
+    <section id="program" class="programs">
+        <div class="container">
+            <h2>Pilihan Program Unggulan Kami ✨</h2>
+            <p style="font-size: 1.1em; max-width: 800px; margin: 0 auto 40px;">Kami menawarkan tiga program inti yang dirancang untuk membangun pondasi akademik yang kokoh dan keahlian bahasa yang relevan di masa depan.</p>
+            <div class="program-grid">
+
+                <div class="card calistung">
+                    <h3><i class="fas fa-pencil-ruler"></i> Les Calistung (TK & SD Awal)</h3>
+                    <p>Membangun pondasi literasi dan numerasi yang kuat dengan metode yang interaktif dan menyenangkan.</p>
+                </div>
+
+                <div class="card bimbel">
+                    <h3><i class="fas fa-book-open"></i> Bimbel Akademik (SD - SMA)</h3>
+                    <p>Bimbingan belajar intensif untuk semua mata pelajaran sekolah. Fokus pada pemahaman konsep, penyelesaian PR, dan peningkatan signifikan nilai rapor.</p>
+                </div>
+
+                <div class="card mandarin">
+                    <h3><i class="fas fa-language"></i> Les Mandarin (Semua Level)</h3>
+                    <p>Program Bahasa Mandarin komprehensif, dari dasar Pinyin hingga persiapan ujian HSK. Diajar langsung oleh pengajar profesional dan berpengalaman.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="program-detail" class="detail">
+        <div class="container">
+            <h2 style="text-align: center;">Mengapa Program Kami Efektif?</h2>
+            
+            <div class="detail-item">
+                <img src="calistung_detail.jpg" alt="Ilustrasi Kelas Calistung">
+                <div class="detail-content">
+                    <h3>Metode Calistung yang Teruji</h3>
+                    <p>Kami menggunakan pendekatan fun learning yang menggabungkan permainan edukatif dan modul terstruktur. Kami tidak hanya mengajar membaca, menulis, dan menghitung, tetapi juga menumbuhkan kecintaan terhadap belajar.</p>
+                    <ul>
+                        <li>Fokus pada perkembangan motorik halus.</li>
+                        <li>Kurikulum terpisah untuk anak TK dan SD kelas 1.</li>
+                        <li>Progress laporan rutin untuk orang tua.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <img src="bimbel_detail.jpg" alt="Ilustrasi Kelas Bimbel">
+                <div class="detail-content">
+                    <h3>Bimbingan Belajar Personal</h3>
+                    <p>Dengan rasio guru-siswa yang sangat kecil (maks. 6 siswa), setiap anak mendapatkan perhatian yang cukup untuk mengatasi kesulitan belajar spesifik mereka. Kami bukan sekadar tempat PR, tapi tempat penguasaan materi.</p>
+                    <ul>
+                        <li>Tryout berkala dan pembahasan soal.</li>
+                        <li>Sesi tanya jawab khusus materi sulit.</li>
+                        <li>Persiapan intensif Ujian Sekolah dan Masuk PTN (untuk SMA).</li>
+                    </ul>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="keunggulan" class="features">
+        <div class="container">
+            <h2>Kenapa Memilih Kami? 🏆</h2>
+            <p style="font-size: 1.1em; max-width: 800px; margin: 0 auto 40px;">Kami menjamin lingkungan belajar yang suportif, eksklusif, dan berorientasi hasil untuk setiap siswa.</p>
+            <ul>
+                <li><i class="fas fa-user-tie"></i> Guru Profesional: Pengajar bersertifikasi dan berpengalaman, berdedikasi tinggi untuk kesuksesan siswa.</li>
+                <li><i class="fas fa-users"></i> Kelas Eksklusif: Maksimal 6 Siswa/Kelas, memastikan perhatian individual dan suasana belajar yang fokus.</li>
+                <li><i class="fas fa-wrench"></i> Kurikulum Adaptif: Metode Fun Learning yang disesuaikan dengan gaya belajar dan kebutuhan unik setiap siswa.</li>
+                <li><i class="fas fa-map-marker-alt"></i> Lokasi Strategis: Mudah diakses, aman, dan didukung fasilitas belajar yang nyaman dan modern.</li>
+                <li><i class="fas fa-chart-line"></i> Transparansi Progress: Laporan perkembangan siswa dapat diakses real-time oleh orang tua melalui portal khusus.</li>
+                <li><i class="fas fa-lightbulb"></i> Harga Terjangkau: Kualitas premium dengan biaya bulanan yang jauh lebih bersahabat dibandingkan les privat.</li>
+            </ul>
+        </div>
+    </section>
+    
+    <section id="testimoni" class="testimonials">
+        <div class="container">
+            <h2>Apa Kata Orang Tua dan Siswa Kami?</h2>
+            <div class="testimonial-grid">
+                
+                <div class="testi-card">
+                    <p>"Anak saya, Kimberly, yang awalnya sangat sulit fokus belajar Calistung, sekarang jadi semangat! Metodenya sangat menyenangkan dan guru-gurunya sabar."</p>
+                    <span class="source">- Ibu aiai, Orang Tua Siswa TK</span>
+                </div>
+                
+                <div class="testi-card">
+                    <p>"Nilai Mandarin saya naik drastis. Dulu bingung mau tanya siapa, sekarang di Bimbel Ming Wang, semua konsep jadi lebih mudah dipahami. Terima kasih!"</p>
+                    <span class="source">- Nathan, siswa kelas 11</span>
+                </div>
+                
+                <div class="testi-card">
+                    <p>"Saya mengambil les Mandarin untuk karir. Instrukturnya fasih dan materi HSK-nya komprehensif. Pelayanannya sangat profesional."</p>
+                    <span class="source">- Bapak Hendra, Profesional</span>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <section id="galeri" class="gallery">
+        <div class="container">
+            <h2>Galeri Kelas & Aktivitas 📸</h2>
+            <p style="font-size: 1.1em; max-width: 800px; margin: 0 auto 40px;">Intip suasana belajar yang nyaman, interaktif, dan penuh semangat di pusat edukasi kami.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="galeri_1.jpg" alt="Aktivitas Kelas Calistung"></div>
+                <div class="gallery-item"><img src="galeri_2.jpg" alt="Suasana Kelas Bimbel"></div>
+                <div class="gallery-item"><img src="galeri_3.jpg" alt="Kelas Bahasa Mandarin"></div>
+                <div class="gallery-item"><img src="galeri_4.jpg" alt="Siswa Mengerjakan Soal"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="contact">
+        <div class="container contact-content">
+            <h2>Daftar dan Konsultasi Gratis! 👇</h2>
+            <p style="font-size: 1.1em; max-width: 600px;">Isi formulir singkat di bawah ini, dan tim kami akan segera menghubungi Anda untuk menjadwalkan kelas uji coba gratis tanpa kewajiban pendaftaran.</p>
+            
+            <form action="submit_form.php" method="POST">
+                
+                <div class="form-group">
+                    <label for="nama">Nama Orang Tua/Wali:</label>
+                    <input type="text" id="nama" name="nama" placeholder="Masukkan Nama Lengkap Anda" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="anak">Nama Anak:</label>
+                    <input type="text" id="anak" name="anak" placeholder="Masukkan Nama Anak yang Akan Didik" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telepon">Nomor WhatsApp Aktif:</label>
+                    <input type="tel" id="telepon" name="telepon" placeholder="Contoh: 081234567890" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="program_minat">Program yang Diminati:</label>
+                    <select id="program_minat" name="program_minat" required>
+                        <option value="" disabled selected>Pilih Program</option>
+                        <option value="calistung">Les Calistung (TK & SD Awal)</option>
+                        <option value="bimbel">Bimbel Akademik (SD - SMA)</option>
+                        <option value="mandarin">Les Mandarin (Semua Level)</option>
+                        <option value="lain">Lain-lain / Konsultasi</option>
+                    </select>
+                </div>
+
+                <button type="submit">JADWALKAN KELAS UJI COBA SEKARANG!</button>
+            </form>
+
+            <p class="contact-info">Atau langsung hubungi kami melalui WhatsApp:</p>
+            <p class="contact-info"><i class="fab fa-whatsapp" style="color:#28a745;"></i> Hotline Pendaftaran: <a href="https://wa.me/qr/5QQBZZK2QELUE1" target="_blank">0813-6666-1369</a></p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p> 2025 Ming Wang Education Centre. All Rights Reserved. | <a href="#" style="color: #ffc72c;">Kebijakan Privasi</a></p>
+            <p><i class="fas fa-map-marker-alt" style="margin-right: 5px;"></i> Alamat Kami: RUKO PETERSBURG BLOK AE 1 NOMOR 6</p>
+        </div>
+    </footer>
+
+</body>
+</html>
